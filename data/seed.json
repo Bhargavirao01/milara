@@ -1,0 +1,507 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-28T11:45:00Z",
+  "currentUser": {
+    "id": "USR-1001",
+    "name": "Aarav Deshmukh",
+    "initials": "AD",
+    "avatarGradient": "linear-gradient(135deg, #5B2CE0, #FF567F)",
+    "email": "aarav.deshmukh@milara.demo",
+    "phone": "+91 98201 44190",
+    "age": 30,
+    "gender": "Man",
+    "city": "Bengaluru",
+    "country": "India",
+    "nriStatus": "Resident Indian",
+    "profession": "Principal Product Architect",
+    "company": "Razorpay-scale Fintech",
+    "education": "M.Tech, IIT Bombay",
+    "incomeBand": "₹45L – ₹65L",
+    "intent": "Serious marriage within 12–18 months",
+    "familyStructure": "Warm nuclear family in Pune; values individual choice with family blessing.",
+    "membership": "Platinum",
+    "role": "Premium User",
+    "profileCompletion": 88,
+    "mvtLevel": 3,
+    "summary": "Product architect in Bengaluru who enjoys trail running, regional cinema, and thoughtful Sunday debates over filter coffee. Raised in a close-knit Pune family, I believe great partnerships blend mutual curiosity, calm conflict resolution, and shared long-term ambition.",
+    "mbiTraits": [
+      "Reflective communicator",
+      "Growth-oriented mindset",
+      "Balanced family autonomy",
+      "Disciplined long-term planner"
+    ],
+    "mcmScores": {
+      "Core Values": 88,
+      "Communication Style": 86,
+      "Emotional Awareness": 82,
+      "Lifestyle": 78,
+      "Family Expectations": 80,
+      "Financial Outlook": 85,
+      "Career Alignment": 90,
+      "Parenting Philosophy": 76,
+      "Personal Growth": 92,
+      "Long-term Vision": 84
+    },
+    "interviewHistory": [
+      {
+        "role": "ai",
+        "dimension": "Core Values",
+        "text": "Welcome to MAP™, Aarav. To help build a transparent compatibility profile, what are two non-negotiable values you hope to share with a life partner?",
+        "whyAsked": "Core Values anchors long-term decision alignment beyond surface demographics.",
+        "timestamp": "10:02 AM"
+      },
+      {
+        "role": "user",
+        "dimension": "Core Values",
+        "text": "Intellectual honesty and kindness under pressure. I value people who can disagree calmly without keeping score.",
+        "timestamp": "10:03 AM"
+      },
+      {
+        "role": "ai",
+        "dimension": "Communication Style",
+        "text": "Thank you for sharing that clarity. When a disagreement genuinely matters, do you prefer talking it through immediately or taking quiet time to reflect first?",
+        "whyAsked": "Understanding repair rhythms prevents avoidable friction during stressful seasons.",
+        "timestamp": "10:03 AM"
+      },
+      {
+        "role": "user",
+        "dimension": "Communication Style",
+        "text": "A short 20-minute pause to cool off, then a calm, direct conversation the same evening.",
+        "timestamp": "10:04 AM"
+      }
+    ],
+    "coveredDimensions": ["Core Values", "Communication Style"],
+    "verifications": {
+      "contact": { "status": "verified", "label": "Mobile & Email OTP", "updatedAt": "2026-12-10", "consent": true },
+      "identity": { "status": "verified", "label": "Gov ID (Masked DigiLocker)", "updatedAt": "2026-12-11", "consent": true },
+      "video": { "status": "verified", "label": "Live Video Selfie Match", "updatedAt": "2026-12-12", "consent": true },
+      "education": { "status": "pending", "label": "IIT Bombay & Employment", "updatedAt": "2026-12-26", "consent": true },
+      "behavioral": { "status": "verified", "label": "Account Authenticity Signals", "updatedAt": "2026-12-27", "consent": true }
+    },
+    "privacy": {
+      "showFullNameAfterInterest": true,
+      "blurPhotosUntilAccepted": false,
+      "allowFamilyView": true,
+      "allowMrlLearning": true,
+      "hideIncomePublicly": true,
+      "readReceipts": true
+    },
+    "notifications": {
+      "newMatches": true,
+      "messages": true,
+      "verificationUpdates": true,
+      "weeklyDigest": true,
+      "conciergeAlerts": false
+    }
+  },
+  "candidates": [
+    {
+      "id": "MLR-2041",
+      "name": "Ananya Iyer",
+      "initials": "AI",
+      "avatarGradient": "linear-gradient(135deg, #FF567F, #FF9671)",
+      "age": 28,
+      "city": "Bengaluru",
+      "country": "India",
+      "nriStatus": "Resident Indian",
+      "profession": "Pediatric Cardiologist",
+      "company": "Manipal Hospitals",
+      "education": "MD, AIIMS New Delhi",
+      "incomeBand": "₹32L – ₹48L",
+      "intent": "Serious marriage within 12–18 months",
+      "familyNote": "Supportive parents in Chennai; open to dual-city family visits and independent home.",
+      "trustScore": 96,
+      "mvtBadges": ["Contact OTP", "Gov ID", "Video Selfie", "Medical Council"],
+      "verified": true,
+      "membership": "Platinum",
+      "lastActive": "18 mins ago",
+      "languages": ["English", "Tamil", "Hindi"],
+      "summary": "Pediatric doctor balancing a demanding clinical career with classical Carnatic music, weekend hikes around Nandi Hills, and baking sourdough. Looking for an emotionally grounded partner who values empathy, humor, and shared purpose.",
+      "interests": ["Trail hiking", "Filter coffee", "Carnatic music", "Architecture", "Behavioral science"],
+      "mbiTraits": ["High empathy", "Calm conflict repair", "Value-led career", "Warm family ties"],
+      "mcmScores": {
+        "Core Values": 91,
+        "Communication Style": 88,
+        "Emotional Awareness": 94,
+        "Lifestyle": 79,
+        "Family Expectations": 82,
+        "Financial Outlook": 83,
+        "Career Alignment": 88,
+        "Parenting Philosophy": 84,
+        "Personal Growth": 90,
+        "Long-term Vision": 86
+      },
+      "interestStatus": "accepted",
+      "shortlisted": true
+    },
+    {
+      "id": "MLR-2088",
+      "name": "Meera Kulkarni",
+      "initials": "MK",
+      "avatarGradient": "linear-gradient(135deg, #6D40EC, #C84B9E)",
+      "age": 29,
+      "city": "London",
+      "country": "United Kingdom",
+      "nriStatus": "NRI (Open to India/UK)",
+      "profession": "M&A Vice President",
+      "company": "Barclays Investment Bank",
+      "education": "MBA, London Business School",
+      "incomeBand": "£115k – £145k",
+      "intent": "Serious marriage within 12–24 months",
+      "familyNote": "Culturally rooted Maharashtrian family in Pune; comfortable with NRI or Bengaluru relocation.",
+      "trustScore": 94,
+      "mvtBadges": ["Contact OTP", "Gov ID", "Video Selfie", "LBS Alumni"],
+      "verified": true,
+      "membership": "Elite Concierge",
+      "lastActive": "1 hr ago",
+      "languages": ["English", "Marathi", "Hindi"],
+      "summary": "Strategy-minded finance professional living in Canary Wharf who still lights up talking about Sahyadri treks and Pune street food. Values clarity, financial transparency, and a partner willing to build a globally mobile life together.",
+      "interests": ["Long-distance running", "World history", "Fine dining", "Investing", "Marathi theatre"],
+      "mbiTraits": ["Direct & candid", "Financially disciplined", "Global mobility", "High ambition"],
+      "mcmScores": {
+        "Core Values": 86,
+        "Communication Style": 84,
+        "Emotional Awareness": 78,
+        "Lifestyle": 81,
+        "Family Expectations": 79,
+        "Financial Outlook": 92,
+        "Career Alignment": 93,
+        "Parenting Philosophy": 74,
+        "Personal Growth": 89,
+        "Long-term Vision": 88
+      },
+      "interestStatus": "sent",
+      "shortlisted": true
+    },
+    {
+      "id": "MLR-2114",
+      "name": "Riya Malhotra",
+      "initials": "RM",
+      "avatarGradient": "linear-gradient(135deg, #E8A923, #FF6B7B)",
+      "age": 27,
+      "city": "Mumbai",
+      "country": "India",
+      "nriStatus": "Resident Indian",
+      "profession": "Chartered Accountant & Founder",
+      "company": "FinLedger Advisory",
+      "education": "CA (AIR 19), SRCC Delhi",
+      "incomeBand": "₹28L – ₹42L",
+      "intent": "Serious marriage within 18 months",
+      "familyNote": "Business family in South Delhi; values entrepreneurship, respect, and joyful gatherings.",
+      "trustScore": 92,
+      "mvtBadges": ["Contact OTP", "Gov ID", "Video Selfie", "ICAI Verified"],
+      "verified": true,
+      "membership": "Gold",
+      "lastActive": "3 hrs ago",
+      "languages": ["English", "Hindi", "Punjabi"],
+      "summary": "Built a boutique tax and CFO advisory practice helping climate startups scale across India. Outside spreadsheets, I love pottery, spontaneous weekend drives, and mentoring young women founders.",
+      "interests": ["Entrepreneurship", "Ceramics", "Road trips", "Podcasts", "Tennis"],
+      "mbiTraits": ["Entrepreneurial grit", "Optimistic pragmatist", "Strong financial EQ", "Warm host"],
+      "mcmScores": {
+        "Core Values": 82,
+        "Communication Style": 80,
+        "Emotional Awareness": 79,
+        "Lifestyle": 85,
+        "Family Expectations": 76,
+        "Financial Outlook": 90,
+        "Career Alignment": 85,
+        "Parenting Philosophy": 75,
+        "Personal Growth": 88,
+        "Long-term Vision": 81
+      },
+      "interestStatus": "none",
+      "shortlisted": false
+    },
+    {
+      "id": "MLR-2156",
+      "name": "Kavya Nair",
+      "initials": "KN",
+      "avatarGradient": "linear-gradient(135deg, #3B2874, #10A98A)",
+      "age": 31,
+      "city": "San Francisco",
+      "country": "United States",
+      "nriStatus": "NRI (Open to Bengaluru/Bay Area)",
+      "profession": "Corporate IP Counsel",
+      "company": "Enterprise AI Labs",
+      "education": "LL.M., Stanford Law School",
+      "incomeBand": "$210k – $260k",
+      "intent": "Serious marriage within 12–18 months",
+      "familyNote": "Progressive Kerala family in Kochi; deeply respectful of partner's autonomy and parents.",
+      "trustScore": 97,
+      "mvtBadges": ["Contact OTP", "Gov ID", "Video Selfie", "Bar & Alumni"],
+      "verified": true,
+      "membership": "Platinum",
+      "lastActive": "42 mins ago",
+      "languages": ["English", "Malayalam", "Hindi"],
+      "summary": "Attorney working at the intersection of AI ethics and intellectual property. Loves coastal photography, independent bookstores, and quiet mornings before busy weeks. Seeking depth, integrity, and steady companionship.",
+      "interests": ["AI ethics", "Photography", "Modern literature", "Kayaking", "Jazz"],
+      "mbiTraits": ["Analytical empathy", "Ethical compass", "Measured listener", "Lifelong learner"],
+      "mcmScores": {
+        "Core Values": 93,
+        "Communication Style": 89,
+        "Emotional Awareness": 86,
+        "Lifestyle": 75,
+        "Family Expectations": 84,
+        "Financial Outlook": 82,
+        "Career Alignment": 89,
+        "Parenting Philosophy": 80,
+        "Personal Growth": 95,
+        "Long-term Vision": 87
+      },
+      "interestStatus": "received",
+      "shortlisted": false
+    },
+    {
+      "id": "MLR-2190",
+      "name": "Diya Sen",
+      "initials": "DS",
+      "avatarGradient": "linear-gradient(135deg, #E86A6A, #6D40EC)",
+      "age": 28,
+      "city": "Hyderabad",
+      "country": "India",
+      "nriStatus": "Resident Indian",
+      "profession": "Staff ML Scientist",
+      "company": "Healthcare Genomics Co.",
+      "education": "Ph.D. (AI), IISc Bengaluru",
+      "incomeBand": "₹40L – ₹58L",
+      "intent": "Serious marriage within 18–24 months",
+      "familyNote": "Academic family in Kolkata; low-key, intellectually curious, and deeply supportive.",
+      "trustScore": 90,
+      "mvtBadges": ["Contact OTP", "Gov ID", "IISc Alumni"],
+      "verified": true,
+      "membership": "Gold",
+      "lastActive": "Yesterday",
+      "languages": ["English", "Bengali", "Hindi"],
+      "summary": "Applying machine learning to early cancer screening while trying to keep weekends sacred for board games, art-house films, and long phone calls with family. Drawn to kind, self-aware people with a quiet sense of humor.",
+      "interests": ["Scientific reading", "Board games", "World cinema", "Badminton", "Baking"],
+      "mbiTraits": ["Curious intellect", "Low-ego collaboration", "Homebody balance", "Purpose-driven"],
+      "mcmScores": {
+        "Core Values": 89,
+        "Communication Style": 85,
+        "Emotional Awareness": 88,
+        "Lifestyle": 70,
+        "Family Expectations": 83,
+        "Financial Outlook": 79,
+        "Career Alignment": 84,
+        "Parenting Philosophy": 82,
+        "Personal Growth": 91,
+        "Long-term Vision": 82
+      },
+      "interestStatus": "none",
+      "shortlisted": false
+    },
+    {
+      "id": "MLR-2235",
+      "name": "Neha Joshi",
+      "initials": "NJ",
+      "avatarGradient": "linear-gradient(135deg, #4E2C96, #E8A923)",
+      "age": 32,
+      "city": "Mumbai",
+      "country": "India",
+      "nriStatus": "Resident Indian",
+      "profession": "Principal Architect",
+      "company": "Studio Terra Design",
+      "education": "M.Arch, CEPT Ahmedabad",
+      "incomeBand": "₹26L – ₹38L",
+      "intent": "Second marriage • Thoughtful partnership",
+      "familyNote": "Respectful, modern family in Ahmedabad; prioritizes emotional maturity over checklists.",
+      "trustScore": 93,
+      "mvtBadges": ["Contact OTP", "Gov ID", "Video Selfie", "COA Verified"],
+      "verified": true,
+      "membership": "Platinum",
+      "lastActive": "5 hrs ago",
+      "languages": ["English", "Gujarati", "Hindi"],
+      "summary": "Sustainable architect restoring heritage homes across western India. Having grown through a previous marriage, I bring deep clarity around boundaries, warmth, and the small daily habits that make a home truly peaceful.",
+      "interests": ["Heritage design", "Yoga", "Botany", "Documentary film", "Coastal travel"],
+      "mbiTraits": ["Grounded maturity", "Clear boundaries", "Creative warmth", "Calm resilience"],
+      "mcmScores": {
+        "Core Values": 90,
+        "Communication Style": 91,
+        "Emotional Awareness": 92,
+        "Lifestyle": 74,
+        "Family Expectations": 85,
+        "Financial Outlook": 78,
+        "Career Alignment": 79,
+        "Parenting Philosophy": 78,
+        "Personal Growth": 89,
+        "Long-term Vision": 85
+      },
+      "interestStatus": "none",
+      "shortlisted": false
+    }
+  ],
+  "conversations": [
+    {
+      "id": "CONVO-1",
+      "candidateId": "MLR-2041",
+      "unread": 1,
+      "familyViewEnabled": false,
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "them",
+          "text": "Hi Aarav! I really appreciated the MER™ note about how we both recharge after demanding weeks. Nandi Hills before 6 AM sounds like my kind of Sunday.",
+          "time": "Yesterday, 7:14 PM"
+        },
+        {
+          "id": "m2",
+          "sender": "me",
+          "text": "Hi Ananya! Completely agree — early quiet trails and filter coffee afterwards is unbeatable. How are hospital shifts shaping your weekends this month?",
+          "time": "Yesterday, 8:02 PM"
+        },
+        {
+          "id": "m3",
+          "sender": "them",
+          "text": "Alternating Sundays are completely free! Would love to trade favorite regional film recommendations too when you have a moment.",
+          "time": "Today, 9:41 AM"
+        }
+      ]
+    },
+    {
+      "id": "CONVO-2",
+      "candidateId": "MLR-2156",
+      "unread": 0,
+      "familyViewEnabled": false,
+      "messages": [
+        {
+          "id": "m4",
+          "sender": "them",
+          "text": "Hello Aarav — saw your interest in AI governance and thoughtful product building. Sending an interest after reading your reflection on calm disagreement!",
+          "time": "Today, 11:20 AM"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "N-1",
+      "type": "message",
+      "title": "New message from Ananya Iyer",
+      "body": "Shared a thoughtful follow-up about weekend shifts and regional cinema.",
+      "time": "18m ago",
+      "read": false,
+      "link": "#/app/messages"
+    },
+    {
+      "id": "N-2",
+      "type": "match",
+      "title": "Interest received from Kavya Nair",
+      "body": "Strong 90%+ alignment across Core Values, Communication & Personal Growth.",
+      "time": "2h ago",
+      "read": false,
+      "link": "#/app/matches/MLR-2156"
+    },
+    {
+      "id": "N-3",
+      "type": "verification",
+      "title": "MVT™ Education Verification in review",
+      "body": "Officer Priya Menon is reviewing your IIT Bombay alumni confirmation.",
+      "time": "1d ago",
+      "read": true,
+      "link": "#/app/verification"
+    },
+    {
+      "id": "N-4",
+      "type": "ai",
+      "title": "Weekly MER™ Digest ready",
+      "body": "3 newly verified professionals matched your declared priorities with transparent briefs.",
+      "time": "2d ago",
+      "read": true,
+      "link": "#/app/dashboard"
+    }
+  ],
+  "adminData": {
+    "verificationQueue": [
+      {
+        "id": "VER-901",
+        "userId": "USR-1001",
+        "name": "Aarav Deshmukh",
+        "type": "Education & Employment",
+        "document": "IIT Bombay Alumni + Employer Domain",
+        "submitted": "2026-12-26",
+        "riskScore": 4,
+        "status": "pending"
+      },
+      {
+        "id": "VER-902",
+        "userId": "MLR-2310",
+        "name": "Siddharth Rao",
+        "type": "Live Video Selfie",
+        "document": "Liveness Check (99.1% match)",
+        "submitted": "2026-12-27",
+        "riskScore": 8,
+        "status": "pending"
+      },
+      {
+        "id": "VER-903",
+        "userId": "MLR-2319",
+        "name": "Tanvi Deshpande",
+        "type": "Gov ID (Masked)",
+        "document": "DigiLocker Token Reference",
+        "submitted": "2026-12-28",
+        "riskScore": 6,
+        "status": "pending"
+      }
+    ],
+    "moderationQueue": [
+      {
+        "id": "MOD-401",
+        "profileId": "MLR-2991",
+        "name": "Vikram S. (Flagged)",
+        "reason": "Behavioral fraud signal: duplicate photo hash across 2 accounts",
+        "severity": "high",
+        "status": "open",
+        "detectedAt": "2h ago"
+      },
+      {
+        "id": "MOD-402",
+        "profileId": "MLR-2844",
+        "name": "Rohan M.",
+        "reason": "Repeated unsolicited off-platform contact link in opening message",
+        "severity": "medium",
+        "status": "open",
+        "detectedAt": "6h ago"
+      }
+    ],
+    "users": [
+      { "id": "USR-1001", "name": "Aarav Deshmukh", "city": "Bengaluru", "tier": "Platinum", "mvt": "Level 3", "risk": 4, "status": "Active" },
+      { "id": "MLR-2041", "name": "Ananya Iyer", "city": "Bengaluru", "tier": "Platinum", "mvt": "Level 4", "risk": 2, "status": "Active" },
+      { "id": "MLR-2088", "name": "Meera Kulkarni", "city": "London (NRI)", "tier": "Elite Concierge", "mvt": "Level 4", "risk": 3, "status": "Active" },
+      { "id": "MLR-2114", "name": "Riya Malhotra", "city": "Mumbai", "tier": "Gold", "mvt": "Level 4", "risk": 5, "status": "Active" },
+      { "id": "MLR-2156", "name": "Kavya Nair", "city": "San Francisco (NRI)", "tier": "Platinum", "mvt": "Level 4", "risk": 2, "status": "Active" },
+      { "id": "MLR-2991", "name": "Vikram S.", "city": "Delhi NCR", "tier": "Free", "mvt": "Level 1", "risk": 84, "status": "Review" }
+    ],
+    "metrics": {
+      "totalRegistered": 10482,
+      "verifiedShare": 81.4,
+      "paidMembers": 536,
+      "activeConversations": 1894,
+      "fraudBlockedPct": 96.2,
+      "arrLakhs": 28.4,
+      "monthlyGrowth": [
+        { "month": "Jul", "users": 2100, "paid": 95 },
+        { "month": "Aug", "users": 3850, "paid": 170 },
+        { "month": "Sep", "users": 5420, "paid": 248 },
+        { "month": "Oct", "users": 7100, "paid": 342 },
+        { "month": "Nov", "users": 8930, "paid": 445 },
+        { "month": "Dec", "users": 10482, "paid": 536 }
+      ],
+      "tierBreakdown": [
+        { "tier": "Free", "count": 9946, "pct": 94.9, "color": "#94A3B8" },
+        { "tier": "Gold", "count": 302, "pct": 2.9, "color": "#10B981" },
+        { "tier": "Platinum", "count": 196, "pct": 1.9, "color": "#7C5CFF" },
+        { "tier": "Elite Concierge", "count": 38, "pct": 0.4, "color": "#D4AF37" }
+      ]
+    }
+  },
+  "waitlist": [
+    { "id": "WL-101", "name": "Nikhil Verma", "email": "nikhil.verma@example.in", "city": "Pune", "intent": "Self", "createdAt": "2026-12-27T14:10:00Z" },
+    { "id": "WL-102", "name": "Sunita Krishnan", "email": "sunita.k@example.in", "city": "Chennai", "intent": "Family (with consent)", "createdAt": "2026-12-28T06:40:00Z" }
+  ],
+  "mrlFeedback": [],
+  "auditLogs": [
+    { "id": "AUD-1003", "timestamp": "2026-12-28T11:30:00Z", "actor": "Fraud Shield", "category": "Content Safety", "action": "DUPLICATE_HASH_FLAG", "summary": "Flagged MLR-2991 for human moderation (84/100 risk score)." },
+    { "id": "AUD-1002", "timestamp": "2026-12-28T09:15:00Z", "actor": "Priya Menon (VO)", "category": "Verification", "action": "MVT_LEVEL3_APPROVED", "summary": "Approved video liveness match for MLR-2156 with explicit consent trail." },
+    { "id": "AUD-1001", "timestamp": "2026-12-27T16:22:00Z", "actor": "Privacy Officer", "category": "Compliance", "action": "CONSENT_LEDGER_SYNC", "summary": "Quarterly DPDP/GDPR-inspired consent audit completed with zero violations." }
+  ]
+}

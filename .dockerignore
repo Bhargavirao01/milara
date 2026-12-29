@@ -1,0 +1,7 @@
+.env
+.env.local
+data/milara_state.json
+__pycache__/
+*.pyc
+.DS_Store
+.git
