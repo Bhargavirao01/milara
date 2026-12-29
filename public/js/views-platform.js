@@ -6,6 +6,7 @@ window.MilaraPlatformViews = (() => {
   const esc = (s) => window.MilaraStore.esc(s);
 
   let filters = { q: '', tab: 'all', city: 'all', minScore: 60 };
+  let slowMatchMode = false;
   let activeConvoCandidateId = null;
   let merCache = {}; // candidateId -> { mode, model, data }
   let startersCache = {}; // candidateId -> { mode, model, data }
@@ -182,19 +183,46 @@ window.MilaraPlatformViews = (() => {
     const cities = [...new Set(state.candidates.map((c) => c.city))];
     const interviewed = (u.coveredDimensions || []).length;
     const aiLive = window.MilaraAI.isLiveEnabled();
+    const displayed = slowMatchMode ? allWithComp.sort((a, b) => b.comp.overall - a.comp.overall).slice(0, 3) : filtered;
+    const topPick = [...allWithComp].sort((a, b) => b.comp.overall - a.comp.overall)[0];
 
     const content = `
       <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
         <div>
           <div class="eyebrow">MCI™ Compatibility Dashboard</div>
-          <h1 style="font-size:28px;font-weight:800;">Good evening, ${esc(u.name.split(' ')[0])}</h1>
-          <p class="text-secondary mt-1">Curated, verified matches ranked by explainable 10-dimension alignment—not engagement algorithms.</p>
+          <h1 style="font-size:28px;font-weight:800;">Good day, ${esc(u.name.split(' ')[0])}</h1>
+          <p class="text-secondary mt-1">Verified, active profiles ranked by explainable 10D alignment—zero ghost accounts, free mutual chat.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="#/app/interview" class="btn btn-violet btn-sm">✦ Continue MAP™ (${interviewed}/10)</a>
-          <button class="btn btn-outline btn-sm" data-action="open-ai-settings">${aiLive ? '● Gemini Live' : '◐ Configure Gemini'}</button>
+          <button class="btn btn-sm ${slowMatchMode ? 'btn-emerald' : 'btn-outline'}" data-action="toggle-slow-match">
+            ${slowMatchMode ? '✦ Slow Match™ ON (Top 3)' : '✦ Enable Slow Match™'}
+          </button>
+          <a href="#/app/interview" class="btn btn-violet btn-sm">MAP™ (${interviewed}/10)</a>
+          <button class="btn btn-outline btn-sm" data-action="open-ai-settings">${aiLive ? '● Gemini Live' : '◐ AI Settings'}</button>
         </div>
       </div>
+
+      ${topPick ? `
+        <div class="slow-match-banner mb-6" data-reveal>
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div class="flex items-center gap-4" style="min-width:0;">
+              <div class="avatar avatar-lg avatar-verified-ring" style="background:${topPick.c.avatarGradient};">${esc(topPick.c.initials)}</div>
+              <div style="min-width:0;">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="badge badge-gold mono">★ Today’s Curated Pick</span>
+                  <span class="badge badge-emerald" style="font-size:10.5px;"><span class="pulse-dot" style="width:6px;height:6px;"></span> ${topPick.c.responseRate || 94}% replies ${esc(topPick.c.avgReplyTime || '< 4h')}</span>
+                </div>
+                <div class="font-bold mt-1" style="font-size:18px;">${esc(topPick.c.name)}, ${topPick.c.age} — ${esc(topPick.c.profession)}</div>
+                <div class="text-secondary" style="font-size:13px;">${esc(topPick.c.mobilityMatch || topPick.c.city)} • Strongest overlap: <strong>${esc(topPick.comp.topStrengths[0].key)} (${topPick.comp.topStrengths[0].alignment}%)</strong></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              ${window.MilaraCharts.ring(topPick.comp.overall, { size: 58, stroke: 5 })}
+              <a href="#/app/matches/${topPick.c.id}" class="btn btn-primary btn-sm">Inspect Match →</a>
+            </div>
+          </div>
+        </div>
+      ` : ''}
 
       <!-- KPI Strip -->
       <div class="grid-12 mb-6" style="gap:16px;">
@@ -238,15 +266,16 @@ window.MilaraPlatformViews = (() => {
       </div>
 
       <!-- Candidate Grid -->
-      ${filtered.length === 0 ? `
+      ${displayed.length === 0 ? `
         <div class="card" style="text-align:center;padding:48px 24px;">
           <h3>No profiles match those filters</h3>
           <p class="text-secondary mt-2">Try widening your city or minimum MCI™ advisory threshold.</p>
           <button class="btn btn-outline mt-4" data-action="dash-reset-filters">Reset Filters</button>
         </div>
       ` : `
+        ${slowMatchMode ? `<div class="alert alert-violet mb-4"><span>✦</span><div><strong>Slow Match™ Anti-Burnout Mode is active:</strong> Showing only your top 3 highest-alignment, recently active profiles today so you can invest thoughtful energy instead of scrolling endlessly.</div></div>` : ''}
         <div class="grid-12">
-          ${filtered.map(({ c, comp }) => `
+          ${displayed.map(({ c, comp }) => `
             <div class="col-6">
               <div class="card card-hover" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
@@ -259,10 +288,16 @@ window.MilaraPlatformViews = (() => {
                           <span class="badge badge-emerald" style="font-size:10.5px;">✓ MVT ${c.trustScore}</span>
                         </div>
                         <div class="text-secondary" style="font-size:13px;">${esc(c.profession)}</div>
-                        <div class="text-muted" style="font-size:12px;">${esc(c.city)} • ${esc(c.education)} • ${esc(c.lastActive)}</div>
+                        <div class="text-muted" style="font-size:12px;">${esc(c.city)} • ${esc(c.education)}</div>
                       </div>
                     </div>
                     ${window.MilaraCharts.ring(comp.overall, { size: 58, stroke: 5 })}
+                  </div>
+
+                  <!-- Anti-Ghosting & Mobility Bar -->
+                  <div class="flex flex-wrap gap-2 mt-3" style="font-size:11.5px;">
+                    <span class="badge badge-slate" style="font-size:10.5px;"><span class="pulse-dot" style="width:6px;height:6px;"></span> ${c.responseRate || 92}% replies ${esc(c.avgReplyTime || '< 6h')}</span>
+                    <span class="badge badge-gold" style="font-size:10.5px;">✈ ${esc(c.mobilityMatch || c.nriStatus)}</span>
                   </div>
 
                   <p class="text-secondary mt-3" style="font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(c.summary)}</p>
@@ -345,6 +380,8 @@ window.MilaraPlatformViews = (() => {
           <button class="btn btn-violet" id="btn-generate-mer" data-action="generate-mer" data-id="${c.id}">
             ✦ ${cachedMer ? 'Regenerate' : 'Generate'} MER™ Brief ${window.MilaraAI.isLiveEnabled() ? '(Gemini Live)' : '(Advisory)'}
           </button>
+          <button class="btn btn-outline-dark" data-action="open-family-brief" data-id="${c.id}">Share Family Brief</button>
+          <span class="badge badge-dark-emerald" style="align-self:center;margin-left:auto;">● ${c.responseRate || 94}% replies ${esc(c.avgReplyTime || '< 4h')} • ${esc(c.timezone || 'IST')}</span>
         </div>
       </div>
 
@@ -447,6 +484,37 @@ window.MilaraPlatformViews = (() => {
                 <div><strong>Family Alignment:</strong> ${esc(cachedMer.data.familyAlignmentNote || '')}<br><span class="text-muted">${esc(cachedMer.data.advisoryNotice || '')}</span></div>
               </div>
             `}
+          </div>
+
+          <!-- 60-Second Life-Design Chemistry Pulse -->
+          <div class="card mb-6">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <div>
+                <div class="eyebrow" style="margin-bottom:2px;">60-Second Chemistry Pulse • Global Edge</div>
+                <h3 style="font-size:19px;">Life-Design Alignment Check</h3>
+              </div>
+              <span class="badge badge-emerald mono">No-Guesswork Preview</span>
+            </div>
+            <p class="text-secondary mb-4" style="font-size:13.5px;">Quick side-by-side alignment on the practical questions most apps leave until months later. Green = closely aligned; Amber = great topic to explore early.</p>
+            <div class="chemistry-grid">
+              ${Object.entries(c.alignmentPrefs || {}).map(([topic, matchVal]) => {
+                const userVal = (u.alignmentPrefs && u.alignmentPrefs[topic]) || '';
+                const uWords = new Set(userVal.toLowerCase().split(/\W+/).filter((w) => w.length > 3));
+                const mWords = matchVal.toLowerCase().split(/\W+/).filter((w) => w.length > 3);
+                const overlap = mWords.filter((w) => uWords.has(w)).length;
+                const aligned = overlap >= 1 || userVal.toLowerCase() === matchVal.toLowerCase();
+                return `
+                  <div class="chemistry-item ${aligned ? 'aligned' : 'discuss'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <strong style="font-size:12.5px;">${esc(topic)}</strong>
+                      <span class="badge ${aligned ? 'badge-emerald' : 'badge-gold'}" style="font-size:10px;padding:2px 7px;">${aligned ? '✓ Aligned' : '↔ Discuss'}</span>
+                    </div>
+                    <div class="text-secondary" style="font-size:12px;"><strong>${esc(c.name.split(' ')[0])}:</strong> ${esc(matchVal)}</div>
+                    ${userVal ? `<div class="text-muted" style="font-size:11.5px;"><strong>You:</strong> ${esc(userVal)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
 
           <!-- MRL™ Consented Feedback Loop -->
@@ -911,6 +979,8 @@ window.MilaraPlatformViews = (() => {
     renderSettings,
     setFilter(patch) { filters = { ...filters, ...patch }; },
     resetFilters() { filters = { q: '', tab: 'all', city: 'all', minScore: 60 }; },
+    toggleSlowMatch() { slowMatchMode = !slowMatchMode; return slowMatchMode; },
+    isSlowMatch() { return slowMatchMode; },
     setActiveConvo(id) { activeConvoCandidateId = id; },
     setMerCache(id, val) { merCache[id] = val; },
     setStartersCache(id, val) { startersCache[id] = val; },

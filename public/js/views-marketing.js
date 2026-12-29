@@ -16,11 +16,14 @@ window.MilaraMarketingViews = (() => {
 
     return `
       <section class="section-dark hero">
+        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
         <div class="container">
           <div class="grid-12 items-center" style="gap:36px;">
-            <div class="col-7">
+            <div class="col-7 hero-stagger">
               <div class="eyebrow">
-                <span class="status-dot" style="color:#FF8DA8;"></span>
+                <span class="pulse-dot" style="background:#FF8DA8;"></span>
                 AI-Powered Relationship Intelligence • India &amp; Global NRIs
               </div>
               <h1 class="hero-title">
@@ -34,14 +37,19 @@ window.MilaraMarketingViews = (() => {
                 <a href="#/app/dashboard" class="btn btn-outline-dark btn-lg">Launch Interactive MVP</a>
                 <a href="#/app/interview" class="btn btn-violet btn-lg">Try MAP™ AI Interview</a>
               </div>
+              <div class="flex flex-wrap gap-3 mt-4" style="font-size:12.5px;color:#DDD7EE;">
+                <span>✓ Free mutual-match messaging</span>
+                <span>• ✓ Zero cold sales calls</span>
+                <span>• ✓ No hidden auto-renewals</span>
+              </div>
               <div class="hero-stats">
                 <div>
-                  <div class="hero-stat-value">10<span style="color:var(--emerald);">D</span></div>
+                  <div class="hero-stat-value">10<span style="color:#FF8DA8;">D</span></div>
                   <div class="hero-stat-label">MCM™ Compatibility Dimensions</div>
                 </div>
                 <div>
-                  <div class="hero-stat-value">5-Layer</div>
-                  <div class="hero-stat-label">MVT™ Consent Verification</div>
+                  <div class="hero-stat-value">&lt;48h</div>
+                  <div class="hero-stat-label">Anti-Ghosting Active Pulse</div>
                 </div>
                 <div>
                   <div class="hero-stat-value">100%</div>
@@ -51,7 +59,7 @@ window.MilaraMarketingViews = (() => {
             </div>
 
             <div class="col-5">
-              <div class="glass-card" style="box-shadow: var(--shadow-lg), var(--shadow-glow);">
+              <div class="glass-card float-gentle" style="box-shadow: var(--shadow-lg), var(--shadow-glow);">
                 <div class="flex items-center justify-between mb-4">
                   <span class="badge badge-dark-emerald">✓ MVT™ Level 4 Preview</span>
                   <span class="badge badge-dark-violet mono">${live ? 'Gemini Live' : 'Advisory Preview'}</span>
@@ -83,27 +91,59 @@ window.MilaraMarketingViews = (() => {
         </div>
       </section>
 
+      <!-- Effortless 3-Step Quick-Start Strip -->
+      <section class="section-sm" style="margin-top:-30px;position:relative;z-index:2;">
+        <div class="container">
+          <div class="quick-start-strip" data-reveal>
+            <a href="#/auth/register" class="quick-step-pill">
+              <span class="quick-step-num">1</span>
+              <div>
+                <div class="font-bold" style="font-size:14px;">Verify Once (MVT™)</div>
+                <div class="form-hint">Zero ghost accounts • Takes 2 mins</div>
+              </div>
+            </a>
+            <a href="#/app/interview" class="quick-step-pill">
+              <span class="quick-step-num">2</span>
+              <div>
+                <div class="font-bold" style="font-size:14px;">Guided AI Chat (MAP™)</div>
+                <div class="form-hint">Friendly 10D conversation, no long forms</div>
+              </div>
+            </a>
+            <a href="#/app/dashboard" class="quick-step-pill">
+              <span class="quick-step-num">3</span>
+              <div>
+                <div class="font-bold" style="font-size:14px;">Meet 3 Curated Matches</div>
+                <div class="form-hint">Explainable briefs • Message free on mutual</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Value Propositions -->
       <section class="section">
         <div class="container">
-          <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+          <div class="flex justify-between items-start flex-wrap gap-4 mb-6" data-reveal>
             <div>
-              <div class="eyebrow">Why Milara</div>
-              <h2 class="section-title">Beyond endless browsing. Built for life decisions.</h2>
-              <p class="section-subtitle mt-2">Traditional portals optimize for database size and time-on-app. Milara optimizes for verified trust, behavioral clarity, and dignified conversations.</p>
+              <div class="eyebrow">Global Market Edge • Built From Real User Feedback</div>
+              <h2 class="section-title">What other matchmaking apps get wrong—solved.</h2>
+              <p class="section-subtitle mt-2">We studied the biggest complaints across Shaadi, BharatMatrimony, Jeevansathi, Dil Mil, Aisle, and Hinge worldwide and engineered 6 signature selling points you won’t find together anywhere else.</p>
             </div>
-            <a href="#/platform" class="btn btn-outline">Explore Platform Architecture →</a>
+            <a href="#/app/dashboard" class="btn btn-violet">Try All Features Live →</a>
           </div>
           <div class="grid-12 mt-6">
             ${[
-              { badge: 'MVT™', cls: 'emerald', title: 'Mandatory Layered Verification', desc: 'Contact OTP, masked government ID, live video selfie, alumni/employer badges, and behavioral fraud detection—always distinguishing verified from unverified attributes.' },
-              { badge: 'MCM™', cls: 'violet', title: 'Explainable 10D Compatibility', desc: 'No mysterious single percentages. Inspect dimension-by-dimension alignment across values, communication, family expectations, finance, and long-term vision.' },
-              { badge: 'Privacy', cls: 'gold', title: 'Privacy First. Family Friendly.', desc: 'Blur photos until mutual acceptance, control contact sharing, log granular consent, and optionally invite family in a respectful read-only view.' },
-            ].map((item) => `
-              <div class="col-4">
+              { badge: 'Anti-Ghosting', cls: 'emerald', title: 'Live Active Pulse & Reply Rate', desc: 'Other apps leave married or dead profiles live for years. Milara shows real reply rates (e.g., 94% within 4 hrs) and auto-pauses inactive accounts after 14 days.' },
+              { badge: 'Zero Paywall Trap', cls: 'violet', title: 'Free Mutual-Match Messaging', desc: 'Say goodbye to pay-to-chat mazes, hidden auto-renewals, and relentless sales calls. Saying hello to a mutual match is always free—upgrade only for deeper AI & concierge.' },
+              { badge: 'Slow Match™', cls: 'gold', title: '3 Curated Picks, Zero Burnout', desc: 'Toggle Slow Match™ to receive calm, high-alignment daily introductions with full explainable briefs instead of exhausting infinite swipe decks.' },
+              { badge: 'Global Mobility', cls: 'emerald', title: 'Relocation & Timezone Sync', desc: 'Stop investing months before discovering neither wants to move. Every match shows relocation overlap (e.g., Bengaluru ↔ London) and timezone alignment up front.' },
+              { badge: '60s Pulse', cls: 'violet', title: 'Life-Design Alignment Check', desc: 'Side-by-side cards compare money style, living setup, conflict repair, kids timeline, and weekend pace—turning awkward guesswork into calm, green/amber clarity.' },
+              { badge: 'Family Brief', cls: 'gold', title: 'One-Tap Privacy-Safe Family Card', desc: 'When you are ready, share a dignified Family Brief highlighting verified compatibility—without exposing phone numbers, private emails, or raw chat history.' },
+            ].map((item, idx) => `
+              <div class="col-4" data-reveal style="--reveal-delay:${idx * 70}ms;">
                 <div class="card card-hover" style="height:100%;">
                   <span class="badge badge-${item.cls} mono">${item.badge}</span>
-                  <h3 style="font-size:20px;margin-top:14px;">${item.title}</h3>
+                  <h3 style="font-size:19px;margin-top:14px;">${item.title}</h3>
                   <p class="text-secondary mt-2" style="font-size:14px;">${item.desc}</p>
                 </div>
               </div>
@@ -115,57 +155,60 @@ window.MilaraMarketingViews = (() => {
       <!-- MRIS Architecture Strip -->
       <section class="section section-dark">
         <div class="container">
-          <div class="eyebrow">Proprietary Framework • MRIS™</div>
-          <h2 class="section-title">The Milara Relationship Intelligence System</h2>
-          <p class="section-subtitle mt-2">Seven integrated modules connecting verified identity, adaptive Gemini interviews, behavioral insights, explainable matching, and privacy-preserving learning.</p>
+          <div data-reveal>
+            <div class="eyebrow">Proprietary Framework • MRIS™</div>
+            <h2 class="section-title">The Milara Relationship Intelligence System</h2>
+            <p class="section-subtitle mt-2">Seven integrated modules connecting verified identity, adaptive Gemini interviews, behavioral insights, explainable matching, and privacy-preserving learning.</p>
+          </div>
           <div class="grid-12 mt-8">
             ${window.MILARA_CONFIG.mrisModules.map((m, idx) => `
-              <div class="${idx < 4 ? 'col-3' : 'col-4'}">
+              <div class="${idx < 4 ? 'col-3' : 'col-4'}" data-reveal style="--reveal-delay:${idx * 60}ms;">
                 <div class="glass-card" style="height:100%;padding:20px;">
                   <span class="badge badge-dark-${m.color} mono">${m.code}</span>
                   <h4 style="font-size:16px;margin-top:12px;">${esc(m.name)}</h4>
-                  <p style="font-size:13px;margin-top:8px;color:#CBD5E1;">${esc(m.desc)}</p>
+                  <p style="font-size:13px;margin-top:8px;color:#DDD7EE;">${esc(m.desc)}</p>
                 </div>
               </div>
             `).join('')}
           </div>
-          <div class="flex flex-wrap gap-3 mt-8">
+          <div class="flex flex-wrap gap-3 mt-8" data-reveal>
             <a href="#/ai-compatibility" class="btn btn-emerald">Explore Interactive 10D MCM™ Explorer</a>
             <a href="#/trust" class="btn btn-outline-dark">Read Responsible AI Principles</a>
           </div>
         </div>
       </section>
 
-      <!-- Comparison & Core Principles Snapshot -->
+      <!-- Comparison & No-Trap Pledge -->
       <section class="section">
         <div class="container">
           <div class="grid-12 items-start" style="gap:32px;">
-            <div class="col-6">
+            <div class="col-5" data-reveal>
               <div class="eyebrow">Target Audience</div>
-              <h2 class="section-title">Designed for serious, high-trust communities</h2>
-              <p class="text-secondary mt-3">Whether you are a resident professional in Bengaluru or Mumbai, an NRI in London or San Francisco, or approaching a thoughtful second marriage—Milara puts quality first.</p>
+              <h2 class="section-title">Designed for serious, high-trust communities worldwide</h2>
+              <p class="text-secondary mt-3">Whether you are in Bengaluru, Mumbai, London, Toronto, Singapore, or San Francisco—or approaching a thoughtful second marriage—Milara puts quality first.</p>
               <div class="flex flex-wrap gap-2 mt-4">
                 ${['Engineers & Architects', 'Doctors', 'Chartered Accountants', 'Lawyers', 'Entrepreneurs', 'Senior Corporate', 'Global NRIs', 'Families (Consent-led)', 'Second Marriages'].map((t) => `<span class="chip">${t}</span>`).join('')}
               </div>
-              <div class="alert alert-coral mt-6">
-                <span style="font-size:18px;">⚠</span>
-                <div><strong>Anti-Fraud &amp; Safety Commitment:</strong> Duplicate photo hash detection, behavioral risk scoring, and human moderation protect members from spam and impersonation.</div>
+              <div class="alert alert-emerald mt-6">
+                <span style="font-size:18px;">✓</span>
+                <div><strong>The Milara No-Trap Pledge:</strong> No cold sales calls. No hidden auto-renewals. Free messaging on every mutual match. Inactive profiles auto-paused after 14 days.</div>
               </div>
             </div>
-            <div class="col-6">
+            <div class="col-7" data-reveal style="--reveal-delay:100ms;">
               <div class="card">
-                <div class="eyebrow">Traditional Portals vs. Milara</div>
+                <div class="eyebrow">How Milara Compares Worldwide</div>
                 <div class="table-wrap mt-2">
                   <table class="milara-table">
                     <thead>
-                      <tr><th>Capability</th><th>Traditional</th><th style="color:var(--emerald-dark);">Milara</th></tr>
+                      <tr><th>Pain Point</th><th>Legacy Matrimony</th><th>Swipe Apps</th><th style="color:var(--rose-dark);">Milara</th></tr>
                     </thead>
                     <tbody>
-                      <tr><td>Profile Quality</td><td class="text-muted">Volume-first, many inactive</td><td><strong>Layered MVT™ verification</strong></td></tr>
-                      <tr><td>Matching Logic</td><td class="text-muted">Basic demographic filters</td><td><strong>10D MCM™ + MER™ explainability</strong></td></tr>
-                      <tr><td>Onboarding</td><td class="text-muted">Static long forms</td><td><strong>Adaptive Gemini MAP™ chat</strong></td></tr>
-                      <tr><td>AI Governance</td><td class="text-muted">Opaque black box</td><td><strong>Advisory, consent-led, auditable</strong></td></tr>
-                      <tr><td>Success Metric</td><td class="text-muted">Time spent scrolling</td><td><strong>Trusted introductions</strong></td></tr>
+                      <tr><td><strong>Ghost / Fake Profiles</strong></td><td class="text-muted">Common &amp; stale</td><td class="text-muted">Light photo check</td><td><strong>MVT™ + 14-day auto-pause</strong></td></tr>
+                      <tr><td><strong>Chat Paywalls</strong></td><td class="text-muted">Heavy pay-to-chat</td><td class="text-muted">Boosts &amp; filters</td><td><strong>Free mutual-match chat</strong></td></tr>
+                      <tr><td><strong>Why Matched?</strong></td><td class="text-muted">Static checklists</td><td class="text-muted">Opaque Elo score</td><td><strong>10D MCM™ + MER™ brief</strong></td></tr>
+                      <tr><td><strong>Global Relocation</strong></td><td class="text-muted">Guesswork</td><td class="text-muted">Sparse NRI hubs</td><td><strong>Mobility &amp; timezone sync</strong></td></tr>
+                      <tr><td><strong>Family Involvement</strong></td><td class="text-muted">Often takes over</td><td class="text-muted">Not supported</td><td><strong>Privacy-safe Family Brief</strong></td></tr>
+                      <tr><td><strong>Burnout Control</strong></td><td class="text-muted">Endless search</td><td class="text-muted">Swipe fatigue</td><td><strong>Slow Match™ (3 picks)</strong></td></tr>
                     </tbody>
                   </table>
                 </div>

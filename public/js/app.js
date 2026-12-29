@@ -271,6 +271,135 @@
     d.setAttribute('aria-hidden', 'true');
   }
 
+  function openFamilyBriefModal(candidateId) {
+    const state = window.MilaraStore.getState();
+    const c = window.MilaraStore.getCandidateById(candidateId);
+    if (!c) return;
+    const comp = window.MilaraStore.computeCompatibility(c);
+    const plainText = [
+      `Milara Family Brief (Privacy-Safe Summary)`,
+      `Match: ${c.name}, ${c.age} — ${c.profession} (${c.city})`,
+      `Education: ${c.education}`,
+      `MVT™ Trust Score: ${c.trustScore}/100 (${c.mvtBadges.join(', ')})`,
+      `Mobility: ${c.mobilityMatch || c.nriStatus}`,
+      `Family Context: ${c.familyNote}`,
+      `Advisory MCI™ Index: ${comp.overall}%`,
+      `Top Strengths: ${comp.topStrengths.map((s) => `${s.key} (${s.alignment}%)`).join(', ')}`,
+      `Note: Phone numbers, private emails, and chat messages are intentionally omitted.`,
+    ].join('\n');
+
+    const body = `
+      <div class="family-brief-card">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <img src="/assets/milara-logo.png" alt="Milara" style="height:32px;width:auto;">
+          <span class="badge badge-emerald mono">✓ Privacy-Safe Share</span>
+        </div>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="avatar avatar-lg avatar-verified-ring" style="background:${c.avatarGradient};">${esc(c.initials)}</div>
+          <div>
+            <h4 style="font-size:20px;">${esc(c.name)}, ${c.age}</h4>
+            <div class="text-secondary" style="font-size:13.5px;">${esc(c.profession)} • ${esc(c.education)}</div>
+            <div class="text-muted" style="font-size:12.5px;">${esc(c.city)} • ${esc(c.mobilityMatch || c.nriStatus)}</div>
+          </div>
+          <div style="margin-left:auto;">${window.MilaraCharts.ring(comp.overall, { size: 58, stroke: 5 })}</div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          ${c.mvtBadges.map((b) => `<span class="badge badge-emerald" style="font-size:11px;">✓ ${esc(b)}</span>`).join('')}
+        </div>
+        <div style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;">
+          <div><strong>Family Context:</strong> ${esc(c.familyNote)}</div>
+          <div class="mt-2"><strong>Strongest Alignment:</strong> ${comp.topStrengths.map((s) => `${esc(s.key)} (${s.alignment}%)`).join(' • ')}</div>
+          <div class="mt-2"><strong>Explore Early:</strong> ${esc(comp.exploreAreas[0].key)}</div>
+        </div>
+        <div class="alert alert-violet mt-4" style="font-size:12px;">
+          <span>🔒</span><div><strong>Families Matter, Individuals Lead™:</strong> Private phone numbers, email addresses, income details, and chat messages are automatically hidden from this summary.</div>
+        </div>
+      </div>
+      <textarea id="family-brief-copy-text" class="sr-only" readonly>${esc(plainText)}</textarea>
+    `;
+    openModal(
+      'Shareable Family Brief',
+      body,
+      `<button class="btn btn-outline btn-sm" data-action="close-modal">Close</button><button class="btn btn-emerald btn-sm" data-action="copy-family-brief">Copy Summary</button>`
+    );
+  }
+
+  function renderMobileBottomNav(route) {
+    let nav = document.getElementById('mobile-bottom-nav');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.id = 'mobile-bottom-nav';
+      nav.className = 'mobile-bottom-nav';
+      nav.setAttribute('aria-label', 'Quick mobile navigation');
+      document.body.appendChild(nav);
+    }
+    const p0 = route.parts[0] || '';
+    const p1 = route.parts[1] || '';
+    const item = (href, ico, lbl, active) =>
+      `<a href="${href}" class="mobile-tab ${active ? 'active' : ''}"><span class="tab-ico">${ico}</span><span>${lbl}</span></a>`;
+
+    nav.innerHTML = [
+      item('#/', '⌂', 'Home', p0 === ''),
+      item('#/app/dashboard', '◈', 'Matches', p0 === 'app' && (p1 === 'dashboard' || p1 === 'matches')),
+      item('#/app/interview', '✦', 'MAP™ AI', p0 === 'app' && p1 === 'interview'),
+      item('#/app/messages', '✉', 'Chat', p0 === 'app' && p1 === 'messages'),
+      item('#/trust', '✓', 'Trust', p0 === 'trust' || (p0 === 'app' && p1 === 'verification')),
+    ].join('');
+  }
+
+  let revealObserver = null;
+  function initScrollReveals() {
+    if (revealObserver) revealObserver.disconnect();
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('revealed'));
+      return;
+    }
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    els.forEach((el) => revealObserver.observe(el));
+  }
+
+  function showOpeningSplash() {
+    try {
+      if (sessionStorage.getItem('milara_splash_seen') === '1') return;
+      sessionStorage.setItem('milara_splash_seen', '1');
+    } catch (_) {}
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const splash = document.createElement('div');
+    splash.className = 'milara-splash';
+    splash.setAttribute('aria-label', 'Loading Milara');
+    splash.innerHTML = `
+      <div class="splash-logo-wrap">
+        <span class="splash-spark" aria-hidden="true"></span>
+        <img src="/assets/milara-logo.png" alt="Milara">
+      </div>
+      <div class="splash-subtitle">Verified People • Meaningful Connections</div>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+      <div class="splash-skip">Tap anywhere to enter</div>
+    `;
+    document.body.appendChild(splash);
+
+    const dismiss = () => {
+      if (splash.classList.contains('exit')) return;
+      splash.classList.add('exit');
+      setTimeout(() => splash.remove(), 560);
+    };
+    splash.addEventListener('click', dismiss);
+    setTimeout(dismiss, 1180);
+  }
+
   function render() {
     const route = getRoute();
     const { parts } = route;
@@ -308,7 +437,9 @@
       html = M.renderHome();
     }
 
-    main.innerHTML = html;
+    main.innerHTML = `<div class="route-enter">${html}</div>`;
+    renderMobileBottomNav(route);
+    initScrollReveals();
 
     // Auto-scroll active chat panes
     const mapStream = $('#map-chat-stream');
@@ -334,6 +465,22 @@
     if (action === 'close-drawer') return closeDrawer();
     if (action === 'open-legal') return openLegalModal(target.dataset.doc);
     if (action === 'open-ai-settings') return openAISettingsModal();
+    if (action === 'open-family-brief') return openFamilyBriefModal(target.dataset.id);
+    if (action === 'copy-family-brief') {
+      const ta = $('#family-brief-copy-text');
+      if (ta) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).catch(() => {});
+        }
+      }
+      showToast('Privacy-safe Family Brief copied! Ready to share.', 'success');
+      return;
+    }
+    if (action === 'toggle-slow-match') {
+      const on = window.MilaraPlatformViews.toggleSlowMatch();
+      showToast(on ? 'Slow Match™ enabled: top 3 active matches only.' : 'Showing all verified matches.', on ? 'gold' : 'info');
+      return render();
+    }
     if (action === 'cycle-hero-preview') { window.MilaraMarketingViews.cyclePreview(); return render(); }
     if (action === 'set-billing') { window.MilaraMarketingViews.setBilling(target.dataset.cycle); return render(); }
 
@@ -833,6 +980,7 @@
 
   /* ---- Bootstrap ---- */
   (async function start() {
+    showOpeningSplash();
     await window.MilaraStore.init();
     await window.MilaraAI.refreshStatus();
     render();
