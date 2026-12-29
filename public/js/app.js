@@ -159,15 +159,16 @@
       `<a href="${href}" class="nav-link ${active ? 'active' : ''}">${label}</a>`;
 
     header.innerHTML = `
-      <div class="container header-inner">
+      <div class="header-capsule">
         <a href="#/" class="brand" aria-label="Milara home">
           <img class="brand-logo" src="${isMarketingHome ? '/assets/milara-logo-dark.png' : '/assets/milara-logo.png'}" alt="Milara — Verified People, Meaningful Connections">
         </a>
 
-        <nav class="nav-links" aria-label="Primary">
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <span class="nav-sliding-pill" id="nav-sliding-pill" aria-hidden="true"></span>
           ${navItem('#/platform', 'Platform', parts[0] === 'platform')}
-          ${navItem('#/ai-compatibility', 'AI Compatibility', parts[0] === 'ai-compatibility')}
-          ${navItem('#/trust', 'Trust & Safety', parts[0] === 'trust')}
+          ${navItem('#/ai-compatibility', 'AI Match', parts[0] === 'ai-compatibility')}
+          ${navItem('#/trust', 'Trust', parts[0] === 'trust')}
           ${navItem('#/pricing', 'Pricing', parts[0] === 'pricing')}
           ${navItem('#/investors', 'Investors', parts[0] === 'investors')}
           ${navItem('#/about', 'About', parts[0] === 'about')}
@@ -176,17 +177,53 @@
         <div class="header-actions">
           <button class="ai-status-pill ${live ? 'live' : 'advisory'}" data-action="open-ai-settings" title="Configure Gemini AI Engine">
             <span class="status-dot"></span>
-            <span class="pill-text-long">${live ? 'Gemini Live' : 'AI Fallback'}</span>
+            <span class="pill-text-long">${live ? 'Gemini Live' : 'AI Mode'}</span>
           </button>
           ${isApp
-            ? `<a href="#/admin" class="btn btn-outline btn-sm btn-hide-mobile">Admin</a>`
-            : `<a href="#/auth/login" class="btn btn-ghost btn-sm btn-hide-mobile" style="${isMarketingHome ? 'color:#E2E8F0;' : ''}">Log In</a>`
+            ? `<a href="#/admin" class="btn btn-outline btn-sm btn-hide-mobile" style="border-radius:999px;">Admin</a>`
+            : `<a href="#/auth/login" class="btn btn-ghost btn-sm btn-hide-mobile header-login-btn">Log In</a>`
           }
-          <a href="#/app/dashboard" class="btn btn-emerald btn-sm">${isApp ? 'Matches' : 'Launch App'}</a>
+          <a href="#/app/dashboard" class="btn btn-sm header-cta">${isApp ? 'Matches' : 'Launch App'} <span class="cta-arrow">→</span></a>
           <button class="mobile-menu-btn" data-action="open-drawer" aria-label="Open menu">☰</button>
         </div>
+
+        <div class="header-progress" aria-hidden="true"><div class="header-progress-fill" id="header-progress-fill"></div></div>
       </div>
     `;
+    wireSlidingNavPill();
+    updateScrollProgress();
+  }
+
+  function wireSlidingNavPill() {
+    const nav = $('#primary-nav');
+    const pill = $('#nav-sliding-pill');
+    if (!nav || !pill) return;
+    const links = [...nav.querySelectorAll('.nav-link')];
+    const moveTo = (el) => {
+      if (!el) { pill.style.opacity = '0'; return; }
+      const navRect = nav.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      if (elRect.width === 0) return;
+      pill.style.width = `${elRect.width}px`;
+      pill.style.transform = `translateX(${elRect.left - navRect.left - 4}px)`;
+      pill.style.opacity = '1';
+    };
+    const active = nav.querySelector('.nav-link.active');
+    requestAnimationFrame(() => moveTo(active));
+    links.forEach((lnk) => {
+      lnk.addEventListener('mouseenter', () => moveTo(lnk));
+      lnk.addEventListener('focus', () => moveTo(lnk));
+    });
+    nav.addEventListener('mouseleave', () => moveTo(active));
+  }
+
+  function updateScrollProgress() {
+    const fill = $('#header-progress-fill');
+    if (!fill) return;
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    fill.style.width = `${pct.toFixed(1)}%`;
   }
 
   function renderFooter(route) {
@@ -972,7 +1009,9 @@
   window.addEventListener('scroll', () => {
     const h = $('#site-header');
     if (h) h.classList.toggle('scrolled', window.scrollY > 12);
-  });
+    updateScrollProgress();
+  }, { passive: true });
+  window.addEventListener('resize', () => wireSlidingNavPill());
 
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') { closeModal(); closeDrawer(); }
